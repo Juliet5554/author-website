@@ -266,6 +266,9 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   color: var(--color-text);
 }
 
+/* Other stores: a quiet line of plain text links under the buy button. Existing colours only; links keep the site's normal link style and focus outline. */
+.other-stores { margin: 1rem 0 0; color: var(--color-text-muted); }
+
 .book-cover { margin: 0; }
 .book-cover img {
   display: block;
