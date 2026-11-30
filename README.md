@@ -4,7 +4,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no third-party scri
 
 Every page is **static HTML**: all the words are in the page itself, so it works with JavaScript switched off. `js/main.js` only adds extras (see below).
 
-**Not indexed yet.** Every page carries a `noindex` tag and `robots.txt` blocks all crawlers, because the site is live while unfinished. See "Launching" below.
+**Open to search engines** as of Pass 32 (December 1, 2026). The `noindex` tags are gone from all eleven pages, and `robots.txt` allows all crawlers and points to `sitemap.xml`. See "Launching" below for the steps that were carried out.
 
 ## Where things live
 
@@ -51,13 +51,18 @@ The linked record images (the five National Records of Scotland scans and the ca
 | John Glass: items not supplied | John Glass page | The notes mention an 1884 marriage registration, the "Burglary in the East End" clipping, the Dalbeth gravestone photograph and the Celtic Graves Society booklet. None was sent, so the page has no placeholders for them; the text describes them. Also, her notes list five "Read more" links (1892 profile, Celtic Wiki, Celtic Star, The Shamrock, ScotlandsPeople) but sit in the production notes she said to ignore, so none is published |
 | Poetry links | Poetry page, Cotter section | Her text says visitors "can follow the links to the poem and the story of the Kilmarnock edition", but her file has no such links (the file holds no real hyperlinks at all, only four plain-text addresses). Needs the two addresses, or the sentence changed |
 | Newfoundland link | Newfoundland Regiment page | Her first description ("A detailed regimental account of the Steenbeek engagement, including the advance, battlefield conditions and maps") had no link beside it, so that line is not on the page. Needs the address if she wants it |
-| `sitemap.xml` | Repo root (added Pass 31) | Not an item for Julie: reference it in `robots.txt` at launch (add a `Sitemap: https://thehousethatwaited.au/sitemap.xml` line when the launch pass changes `Disallow: /` and removes the `noindex, nofollow` tags) |
+| `sitemap.xml` | Repo root (added Pass 31) | Not an item for Julie. Done in Pass 32: `robots.txt` now references it (`Sitemap: https://thehousethatwaited.au/sitemap.xml`), at the same time as `Disallow: /` was replaced and the `noindex, nofollow` tags were removed |
 | Email links open a Google page | Storyteller closing line and footer (every page) | Not a markup fault: both are plain `mailto:15armourstreet@gmail.com` links and are correct. Julie says they open a Google page on her device; Patrick is asking which device and browser she uses. No change to the markup |
 
 Resolved 14 Nov 2026 (Pass 17): SS Ikalis and Seaman corrections applied per Julie’s email of 9 Nov 2026; story order confirmed.
 Resolved 16 Nov 2026 (Pass 18): Music page. Angel Child confirmed as written; chapter for Let the Rest of the World Go By corrected to "Just a Spot to Call Our Own"; Spanish Ladies taken off her playlist by Julie (not in the book), so the playlist and the written list now both hold the same 13 songs; Julie reports every song plays.
 Resolved 22 Nov 2026 (Pass 24): India album page count. Julie confirmed twenty pages and the page text now says "twenty". Poetry page: the "Link to YouTube Playlist" link now opens the whole "Poetry of Hameward Bend" playlist (`https://www.youtube.com/playlist?list=PLWWMCIMhLdTM`, 4 videos) instead of the single video it opened before.
 Resolved 22 Nov 2026 (Pass 26): "Welcome hame" now sits above the title; Sailing Stories card added and the Home grid is nine cards in three columns; About the Storyteller card not added (it stays in the menu, and its closing line is on its page); Lundie confirmed correct (Catherine's married surname, Agnes's maiden name), tree unchanged; AI-generated note removed from the Research Journey; hero photo caption added; Newfoundland caribou caption replaced.
+Changed 1 Dec 2026 (Pass 32): launch. Three changes, no new pages, no content changes.
+- The `<meta name="robots" content="noindex, nofollow">` line was removed from `<head>` on all eleven pages (the only change to those files).
+- `robots.txt` now reads `User-agent: *` / `Allow: /`, then a blank line and `Sitemap: https://thehousethatwaited.au/sitemap.xml` (it was `Disallow: /`).
+- README updated: the "Not indexed yet" line, the "Launching" section (kept as a record) and the `sitemap.xml` row. `sitemap.xml` itself was checked and left untouched: 11 `<loc>` entries, all `https://thehousethatwaited.au/…` with trailing slashes, each matching an existing folder (or the root).
+
 Changed 29 Nov 2026 (Pass 31): a wrong name on the Poetry page (defects, included, not extras) and a sitemap.
 - Poetry, "Burns spoken aloud" section: the heading read "Agnes Stewart — Burns spoken aloud" (Julie reported it, 28 Nov 2026); it now reads "Catherine Stewart — Burns spoken aloud", the performer named in the first paragraph, Catherine Stewart Lundie. The heading id and the section's `aria-labelledby` are now `catherine-stewart` (they were named for Agnes); nothing else on the site referenced that id. A defect fix, included.
 - Poetry, "Words that travel": the same mistake in the closing paragraph, "Agnes Stewart performing Burns before an audience", now reads "Catherine Stewart performing Burns before an audience". Julie did not report this one; it is the same error found by inference, so Patrick can mention it to her. A defect fix, included. Agnes Stewart Muir (Catherine's daughter, born 1876) is a different person and is unchanged everywhere.
@@ -88,7 +93,7 @@ All the markers are HTML comments only; nothing shows on the page.
 
 ## Adding a page
 
-1. Copy `the-book/index.html` (or `the-ways-of-home/index.html`) to a new folder, e.g. `music/index.html` (the Music page was built this way). Keep the `noindex` tag, the `../` paths, and the shared header and footer.
+1. Copy `the-book/index.html` (or `the-ways-of-home/index.html`) to a new folder, e.g. `music/index.html` (the Music page was built this way). Keep the `../` paths and the shared header and footer (there is no `noindex` tag any more; the site launched in Pass 32). Add the new page's address to `sitemap.xml`.
 2. Replace the content blocks, keeping the `EDIT HERE` comments.
 3. Add the page to the nav in **every** page's header (the nav is now eleven items: Home, The Book, Research Journey, The Ways of Home, Sailing Stories, Music, John Glass, Poetry, Newfoundland Regiment, India Album, About the Storyteller; on phones it wraps onto rows (roughly four at 360px, estimated from the CSS), and there is no JavaScript menu; recheck the wrapping at 360px and 390px). For any future page, give its door card on the Home page a link (a door with no link shows as "In preparation"; the comment above the doors explains how to switch one on). All nine content pages (including Sailing Stories since Pass 26) have a Home door; About the Storyteller stays in the menu only, by Julie's decision.
 
@@ -147,16 +152,18 @@ On 9 Nov 2026 the C2PA/JUMBF "content credentials" segments (APP11) were removed
 
 ## Launching (removing noindex)
 
-This is a deliberate step for Patrick, once Julie decides to go public:
+**Done in Pass 32 (December 1, 2026).** The steps below are kept as a record of what the pass did (and for anyone who has to hold the site back from search engines again: do the reverse).
 
-1. Delete the line `<meta name="robots" content="noindex, nofollow">` from `<head>` on **every** page.
+1. Delete the line `<meta name="robots" content="noindex, nofollow">` from `<head>` on **every** page. (Done: removed from all eleven pages.)
 2. Replace the contents of `robots.txt` with:
    ```
    User-agent: *
    Allow: /
    ```
-   (or delete the file).
-3. Push. Search engines can take days or weeks to pick the site up.
+   (or delete the file). (Done: `robots.txt` now reads `Allow: /` and also carries the line `Sitemap: https://thehousethatwaited.au/sitemap.xml`.)
+3. Push. Search engines can take days or weeks to pick the site up. (Patrick pushes after review.)
+
+Any new page added from now on should **not** get a `noindex` tag, and should be added to `sitemap.xml`.
 
 ## Favicon
 
