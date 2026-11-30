@@ -58,10 +58,11 @@ Resolved 14 Nov 2026 (Pass 17): SS Ikalis and Seaman corrections applied per Jul
 Resolved 16 Nov 2026 (Pass 18): Music page. Angel Child confirmed as written; chapter for Let the Rest of the World Go By corrected to "Just a Spot to Call Our Own"; Spanish Ladies taken off her playlist by Julie (not in the book), so the playlist and the written list now both hold the same 13 songs; Julie reports every song plays.
 Resolved 22 Nov 2026 (Pass 24): India album page count. Julie confirmed twenty pages and the page text now says "twenty". Poetry page: the "Link to YouTube Playlist" link now opens the whole "Poetry of Hameward Bend" playlist (`https://www.youtube.com/playlist?list=PLWWMCIMhLdTM`, 4 videos) instead of the single video it opened before.
 Resolved 22 Nov 2026 (Pass 26): "Welcome hame" now sits above the title; Sailing Stories card added and the Home grid is nine cards in three columns; About the Storyteller card not added (it stays in the menu, and its closing line is on its page); Lundie confirmed correct (Catherine's married surname, Agnes's maiden name), tree unchanged; AI-generated note removed from the Research Journey; hero photo caption added; Newfoundland caribou caption replaced.
-Changed 1 Dec 2026 (Pass 32): launch. Three changes, no new pages, no content changes.
+Changed 1 Dec 2026 (Pass 32): launch, plus the share image. Four changes, no new pages, no copy changes.
 - The `<meta name="robots" content="noindex, nofollow">` line was removed from `<head>` on all eleven pages (the only change to those files).
 - `robots.txt` now reads `User-agent: *` / `Allow: /`, then a blank line and `Sitemap: https://thehousethatwaited.au/sitemap.xml` (it was `Disallow: /`).
 - README updated: the "Not indexed yet" line, the "Launching" section (kept as a record) and the `sitemap.xml` row. `sitemap.xml` itself was checked and left untouched: 11 `<loc>` entries, all `https://thehousethatwaited.au/…` with trailing slashes, each matching an existing folder (or the root).
+- Share image and preview tags on all eleven pages, requested by Julie 30 Nov 2026 (pilot extra; separate commit, "Pass 32b"). See "Share image". No `og:url` or canonical tags were added (Patrick is deciding those separately).
 
 Changed 29 Nov 2026 (Pass 31): a wrong name on the Poetry page (defects, included, not extras) and a sitemap.
 - Poetry, "Burns spoken aloud" section: the heading read "Agnes Stewart — Burns spoken aloud" (Julie reported it, 28 Nov 2026); it now reads "Catherine Stewart — Burns spoken aloud", the performer named in the first paragraph, Catherine Stewart Lundie. The heading id and the section's `aria-labelledby` are now `catherine-stewart` (they were named for Agnes); nothing else on the site referenced that id. A defect fix, included.
@@ -178,6 +179,26 @@ The three files sit at the repo root:
 Every page's `<head>` links all three (`../` in front of the path on the pages inside folders). They carry no metadata, and Julie's 1254px source file is not in the repo.
 
 To replace the icon, make a new square image with the same three file names and sizes, drop the files over the old ones at the repo root, and check each for metadata the way the "Image metadata and C2PA" section describes. No HTML change is needed. To remove it, delete the three `<link>` lines for the icons from each page's head and the three files.
+
+## Share image
+
+The picture that shows when a page's link is shared (Facebook, messaging apps and so on) is `assets/images/hameward-bend-share-image.png`. It is 1200x630 (landscape), Julie's chosen design: the *Hameward Bend* cover on the left, with the title, subtitle and `thehousethatwaited.au` on the right. She asked for a larger preview on 30 Nov 2026 (pilot extra). It was copied unchanged (not resized, re-encoded or edited) from `opengraph-clean.png`, which is `opengraph.png` with its C2PA content-credentials block removed losslessly, so the pixels are identical to the file she chose. Do not use the original `opengraph.png`. A byte scan of the repo file for `c2pa`, `jumb`, `caBX`, `Exif` and `XMP` finds none (its only PNG chunks are `IHDR`, `IDAT` and `IEND`).
+
+Every page's `<head>` has these nine tags directly after the meta description, all using that one image. The title and description copy each page's own `<title>` and meta description exactly:
+
+- `og:type` (`website`)
+- `og:site_name` (`The House That Waited`)
+- `og:title`
+- `og:description`
+- `og:image` (the full address, `https://thehousethatwaited.au/assets/images/hameward-bend-share-image.png`; it must stay absolute, because Facebook ignores relative paths)
+- `og:image:width` (`1200`)
+- `og:image:height` (`630`)
+- `og:image:alt`
+- `twitter:card` (`summary_large_image`)
+
+No `og:url` or canonical tags were added; Patrick is deciding those separately. If a page's title or description changes, change its `og:title` / `og:description` to match.
+
+To replace the image, make the new one with the same file name (keep it 1200x630), check it for metadata by byte scan as the "Image metadata and C2PA" section describes, and push. Facebook caches previews, so afterwards run the page through the Facebook Sharing Debugger (`https://developers.facebook.com/tools/debug/`) and press "Scrape Again" to make it pick up the new picture.
 
 ## Logo
 
