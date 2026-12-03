@@ -166,6 +166,10 @@ On 9 Nov 2026 the C2PA/JUMBF "content credentials" segments (APP11) were removed
 
 Any new page added from now on should **not** get a `noindex` tag, and should be added to `sitemap.xml`.
 
+## Google Search Console verification file
+
+`google83c88e98f50eb7ef.html` at the repo root is Google Search Console's ownership check (added 3 Dec 2026). Its whole content is one line, `google-site-verification: google83c88e98f50eb7ef.html`. Google fetches it from `https://thehousethatwaited.au/google83c88e98f50eb7ef.html`, so it is meant to be public (it is not a secret) and must stay at the root, unchanged. **Do not delete it, rename it, add it to `.gitignore` or edit it**: Search Console re-checks it from time to time, and removing it can un-verify the site. It is deliberately not in `sitemap.xml` (it is not a page) and carries no `noindex` tag. If the verification is ever redone, Google issues a new file with a different name; add that one the same way.
+
 ## Favicon
 
 The browser-tab icon is a simple outline of the terraced houses in Armour Street. It comes from Julie's own drawing (`Favicon-armour-street.png`, sent 19 Nov 2026 "as just an idea"; Patrick is telling her it is on the site and she can say no). Nothing was redrawn: the silhouette was cropped to its edges, scaled to fill a square and placed on the site's cream paper colour (#F4ECD8), because a dark outline on a transparent background disappears on a dark browser tab. It is recognisable at 32px; at 16px it reads as a block of houses in perspective rather than showing windows and chimneys.
