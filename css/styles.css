@@ -844,10 +844,8 @@ a.photo-frame:hover { box-shadow: 0 3px 14px rgba(58, 46, 36, 0.4); }
 .research-text p { line-height: 1.7; }
 .research-section { margin-top: 4rem; }
 .research-section:first-child { margin-top: 0; }
-.research-section h2 { margin-bottom: 0.8rem; font-size: 1.5rem; }
-.research-section h3 { margin: 2.25rem 0 0.6rem; font-size: 1.2rem; }
 .research-section .related { margin: 1.25rem 0 0; }
-.research-section h3 + .related { margin: 0 0 0.75rem; }
+/* Section headings inside .research-section are styled in 5f (they sit at different levels on the hub pages) */
 
 /* Passages quoted from the book */
 .source-quote {
@@ -969,6 +967,10 @@ p.record-note { margin-bottom: 1.25rem; }
 @media (min-width: 48rem) {
   .room-heading { font-size: 2.6rem; }
 }
+
+/* Forwarding pages left at the eight old addresses (Pass 37): one line and a link */
+.moved { padding: 3rem var(--gutter) 1rem; }
+.moved-note { font-size: 1.5rem; line-height: 1.4; }
 
 /* ==========================================================================
    6. WIDER SCREENS
