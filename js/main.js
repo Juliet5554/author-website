@@ -1,7 +1,8 @@
 /* ==========================================================================
    main.js: optional extras only. Every page is complete without it.
    Words live in the HTML files (look for "EDIT HERE" comments).
-     1. Floating "Back to top" button on The Book and The Ways of Home (wide screens only)
+     0. Phone menu: the "Menu" button opens and closes the nav (under 48rem)
+     1. Floating "Back to top" button on pages with a "Back to top" link (wide screens only)
      2. Developer QA tools: ?debug=alt and ?debug=headings
    ========================================================================== */
 
@@ -14,6 +15,47 @@
     var node = document.createElement(tag);
     if (className) node.className = className;
     return node;
+  }
+
+  /* ---------- 0. Phone menu ----------
+     The button is only shown on narrow screens (CSS). It starts closed.
+     Esc closes it and puts focus back on the button; so does clicking or
+     tabbing away from the header. Without JavaScript the button is hidden and
+     the list is simply shown (the <noscript> style in each page's head). */
+
+  var menuButton = document.querySelector(".menu-toggle");
+  var siteNav = document.getElementById("site-nav");
+  var siteHeader = document.querySelector(".site-header");
+
+  if (menuButton && siteNav && siteHeader) {
+    var menuOpen = function () {
+      return menuButton.getAttribute("aria-expanded") === "true";
+    };
+    var setMenu = function (open) {
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      siteNav.classList.toggle("is-open", open);
+    };
+
+    menuButton.addEventListener("click", function () {
+      setMenu(!menuOpen());
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if ((event.key === "Escape" || event.key === "Esc") && menuOpen()) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    /* a click anywhere outside the header closes it */
+    document.addEventListener("click", function (event) {
+      if (menuOpen() && !siteHeader.contains(event.target)) setMenu(false);
+    });
+
+    /* tabbing on past the last link closes it, so it never covers the page being read */
+    siteHeader.addEventListener("focusout", function (event) {
+      if (menuOpen() && event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
+    });
   }
 
   /* ---------- 1. Floating "Back to top" button ----------

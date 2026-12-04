@@ -22,6 +22,7 @@
   --color-photo: #e2d6bd;        /* inside the photo frame */
   --color-corner: #3a2e24;       /* photo corners */
   --color-focus: #8a3b12;        /* keyboard focus ring */
+  --color-accent: #a8825a;       /* sand: decorative borders only (about 3:1 on parchment, so never for text or for showing a state) */
 
   /* ---- Layout ---- */
   --width-page: 64rem;
@@ -49,7 +50,7 @@ body {
   line-height: 1.65;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   text-wrap: balance; /* even line lengths; ignored by older browsers */
   font-family: var(--font-display);
   color: var(--color-heading);
@@ -61,6 +62,8 @@ h1, h2, h3, h4 {
 h1 { font-size: 2.25rem; }
 h2 { font-size: 1.75rem; }
 h3 { font-size: 1.3rem; }
+h4 { font-size: 1.2rem; }
+h5, h6 { font-size: 1.1rem; }
 
 p { margin: 0 0 1em; }
 
@@ -92,31 +95,43 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 .skip-link:focus { top: 0.5rem; }
 
 /* ==========================================================================
-   3. HEADER AND FOOTER
+   3. HEADER AND FOOTER (the approved mock-up, Pass 34). On phones (under
+      48rem) the nav folds behind a "Menu" button that js/main.js opens and
+      closes. Without JavaScript, a <noscript> style in each page's head hides
+      the button and the list is simply shown.
    ========================================================================== */
 
-.site-header { border-bottom: 1px solid var(--color-line); }
+.site-header {
+  position: relative; /* the phone menu opens just below it */
+  z-index: 5;
+  border-bottom: 1px solid var(--color-rule);
+}
 
 .header-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 
+/* Brand: Julie's Armour Street mark beside the site name */
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   text-decoration: none;
 }
+.brand-mark { height: 3rem; width: auto; flex-shrink: 0; }
 
 .nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -124,56 +139,236 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 
 .nav-list a {
   display: inline-block;
-  padding: 0.35rem 0;
+  padding: 0.3rem 0;
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
-.nav-list a:hover { border-bottom-color: var(--color-line); }
+.nav-list a:hover { border-bottom-color: var(--color-accent); }
 .nav-list a[aria-current="page"] { border-bottom-color: var(--color-text); }
 
+/* "Menu" button: phones only (switched on in the phone block below) */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: none;
+  border: 1px solid var(--color-rule);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+/* Three bars drawn with borders (not a background), so they still show in Windows high-contrast mode */
+.menu-bars {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+.menu-bars::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  border-top: 2px solid currentColor;
+}
+
+/* Footer: a navy band, parchment lettering (about 12:1) */
 .site-footer {
   margin-top: 3rem;
-  padding: 1.75rem 0 2.5rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-text-muted);
-  font-size: 1rem;
+  padding: 1.8rem 0 2rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.95rem;
+  text-align: center;
 }
 .site-footer p { margin: 0; }
 .site-footer p + p { margin-top: 0.4rem; }
-.site-footer a { overflow-wrap: anywhere; }
+.site-footer a { color: var(--color-bg); overflow-wrap: anywhere; }
+.site-footer :focus-visible { outline-color: var(--color-bg); } /* the rust focus ring is too dark on navy */
+
+/* Phones: the folded menu. It opens below the header, over the page. */
+@media (max-width: 47.99rem) {
+  .header-inner { flex-wrap: nowrap; gap: 0.75rem; } /* brand and Menu button share one row (the no-JavaScript style lets it wrap again) */
+  .brand { gap: 0.6rem; font-size: 1.05rem; }
+  .brand-mark { height: 2.35rem; }
+  .menu-toggle { display: inline-flex; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-basis: 100%; /* used only without JavaScript, when the list sits in the header */
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+    box-shadow: 0 8px 14px rgba(58, 46, 36, 0.15);
+  }
+  .site-nav.is-open { display: block; }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.4rem var(--gutter) 0.8rem;
+    font-size: 1.1rem;
+  }
+  .nav-list li + li { border-top: 1px solid var(--color-line); }
+  .nav-list a { display: block; padding: 0.75rem 0; border-bottom: 0; }
+  .nav-list a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}
 
 /* ==========================================================================
-   4. HOME
+   4. HOME: the approved mock-up, Option B (Pass 34). Hero (framed Armour
+      Street photograph beside the title), intro and two buttons, the book,
+      news, then the three doors. Phones: one column, photograph first.
    ========================================================================== */
 
-.hero { padding: 2.5rem 0 3rem; }
+/* Hero band */
+.home-hero {
+  padding: 3rem 0;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-rule);
+}
+.home-hero-inner {
+  --hero-photo-w: calc(571px + 1.4rem + 2px); /* the photograph's own width plus its mat: never wider */
+  display: grid;
+  gap: 1.4rem;
+  align-items: center;
+}
 
-.hero-inner { display: grid; gap: 1.75rem; }
-
-.hero-subtitle {
-  text-wrap: balance;
-  font-size: 1.25rem;
-  font-style: italic;
+/* The photograph on a cream mat, at its own size (571x457): it may shrink on a small screen but is never enlarged */
+.home-hero-photo { margin: 0; }
+.photo-mat {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.7rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 10px 26px rgba(58, 46, 36, 0.25);
+}
+.photo-mat img { display: block; width: auto; max-width: 100%; height: auto; }
+.home-hero-photo figcaption {
+  margin-top: 0.6rem;
   color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
-.epigraph { margin: 1.75rem 0; padding-left: 1.1rem; border-left: 3px solid var(--color-line); }
-.epigraph blockquote { margin: 0; }
-.epigraph p { margin: 0 0 0.35rem; font-style: italic; font-size: 1.2rem; }
-.epigraph figcaption { color: var(--color-text-muted); font-size: 1rem; }
-
-/* "Welcome hame": a paragraph above the title (same look as the old h2), with a small gap before it */
+/* "Welcome hame": a paragraph above the title, not a heading (Julie's request, 22 Nov 2026); small and italic, as in the mock-up */
 .welcome {
-  margin: 0 0 1.1rem;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1.2;
-  color: var(--color-heading);
+  margin: 0 0 0.15rem;
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+  font-style: italic;
 }
+.home-hero h1 { margin-bottom: 0.9rem; font-size: clamp(1.9rem, 3.4vw, 3rem); }
+
+/* Burns epigraph (Home only): a fine sand rule above it */
+.epigraph { margin: 0; padding-top: 0.7rem; border-top: 1px solid var(--color-accent); }
+.epigraph blockquote { margin: 0; }
+.epigraph p { margin: 0; font-style: italic; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.45; }
+.epigraph figcaption { margin-top: 0.3rem; color: var(--color-text-muted); font-size: 0.92rem; }
+
+/* Intro line and the two buttons */
+.home-intro { padding: 3.6rem 0 2.4rem; text-align: center; }
+.home-intro .lead {
+  max-width: 38rem;
+  margin: 0 auto;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.6;
+}
+.invites {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Link buttons: navy with parchment lettering, square corners like the rest of the site.
+   The quiet one is an outline. Hover and keyboard focus are shown as on the Book page's buy button. */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.7rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 2px solid var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.button:hover,
+.button:focus-visible { background: var(--color-bg); color: var(--color-text); }
+.button-quiet { background: transparent; color: var(--color-text); }
+.button-quiet:hover,
+.button-quiet:focus-visible { background: var(--color-surface-alt); }
+
+/* The book: cover beside the title, under a fine rule the width of the page */
+.home-book > .container { border-top: 1px solid var(--color-rule); }
+.home-book-inner {
+  display: grid;
+  gap: 1.6rem;
+  align-items: center;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.4rem 0;
+  text-align: center;
+}
+.home-book-cover {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 10px 26px rgba(58, 46, 36, 0.28);
+}
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.home-book h2 { margin-bottom: 0.2rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.home-book .byline { margin-bottom: 1rem; font-size: 1.1rem; font-style: italic; }
+.home-book .book-desc { margin-bottom: 1.2rem; }
+
+/* News */
+.home-news { padding: 0 0 2.4rem; }
+.news-card {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.3rem 1.6rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-accent);
+}
+.news-card h2 {
+  margin-bottom: 0.7rem;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.news-card p { margin: 0; font-size: 1.02rem; line-height: 1.6; }
+.news-card p + p { margin-top: 0.8rem; }
+.news-date { display: block; margin-bottom: 0.15rem; font-weight: bold; }
+
+/* Home runs its doors band straight into the footer */
+[data-page="home"] .site-footer { margin-top: 0; }
 
 /* Photo frame: parchment mat, photo corners */
-.hero-photo { margin: 0; }
-
 .photo-frame {
   position: relative;
   display: grid;
@@ -202,21 +397,24 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 .photo-frame::before { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .photo-frame::after { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 
-.house { padding: 0 0 4rem; }
-.house-body {
-  max-width: var(--width-reading);
-  padding-top: 3.5rem;
+/* The three doors ("Come in") */
+.doors {
+  padding: 2.6rem 0 3rem;
+  background: var(--color-surface-alt);
   border-top: 1px solid var(--color-rule);
 }
-
-.doors {
-  padding: 2.5rem 0 3rem;
-  background: var(--color-surface-alt);
+.doors-title {
+  margin-bottom: 2rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .door-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -224,13 +422,13 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 
 .door {
   position: relative;
-  padding: 1.25rem 1.25rem 1rem;
+  padding: 1.6rem 1.5rem 1.7rem;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
+  border-top: 4px solid var(--color-accent);
 }
-.door h3 { margin-bottom: 0.3rem; }
-.door-status { margin: 0; color: var(--color-text-muted); font-size: 1rem; }
-.door-soon h3 { color: var(--color-text-muted); }
+.door h3 { margin-bottom: 0.6rem; font-size: 1.5rem; }
+.door p { margin: 0; color: var(--color-text-muted); font-size: 1.02rem; line-height: 1.55; }
 
 /* Whole card is the link target */
 .door-live a { text-decoration: none; }
@@ -733,36 +931,46 @@ p.record-note { margin-bottom: 1.25rem; }
    6. WIDER SCREENS
    ========================================================================== */
 
-/* Phones: six nav items wrap onto three tidy rows (no menu needed; checked at 360px and 390px) */
-@media (max-width: 30rem) {
-  .nav-list { gap: 0 1rem; }
-  .nav-list a { font-size: 0.95rem; }
-}
-
 /* Very narrow phones: keep the long book title to three tidy lines */
 @media (max-width: 24rem) {
   h1 { font-size: 2rem; }
 }
 
+/* Phones: Home stacks into one column, photograph first, and the buttons fill the width */
+@media (max-width: 47.99rem) {
+  .home-hero { padding: 1.6rem 0; }
+  .home-hero h1 { font-size: 1.9rem; }
+  .home-intro { padding: 2.4rem 0 1.8rem; }
+  .invites .button { width: 100%; text-align: center; }
+}
+
 @media (min-width: 48rem) {
   :root { --gutter: 2rem; }
   h1 { font-size: 3rem; }
-  .welcome { font-size: 2.4rem; margin-bottom: 1.4rem; }
 
-  .hero-inner { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3.5rem; }
-  .door-grid { grid-template-columns: repeat(2, 1fr); }
-  .door-grid .door:last-child:nth-child(odd) { grid-column: 1 / -1; } /* ninth card spans both columns: no orphan */
+  /* Home: photograph left (never wider than its own size), words right */
+  .home-hero-inner {
+    grid-template-columns: minmax(0, var(--hero-photo-w)) minmax(17rem, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .home-book-inner {
+    grid-template-columns: minmax(0, 15rem) 1fr;
+    gap: clamp(1.6rem, 4vw, 3.2rem);
+    padding: 3.4rem 0;
+    text-align: left;
+  }
+  .home-book-cover { max-width: none; margin: 0; }
+  .home-news { padding-bottom: 3.4rem; }
+  .doors { padding: 3.6rem 0 4rem; }
+  .door-grid { grid-template-columns: repeat(3, 1fr); }
+  .door { min-height: 11rem; }
+
   .book-head-inner { grid-template-columns: 1fr 14rem; align-items: start; gap: 3rem; }
 }
 
 /* Wide enough that the reading column leaves clear margins either side */
 @media (min-width: 52rem) {
   .to-top-float:not([hidden]) { display: block; }
-}
-
-@media (min-width: 64rem) {
-  .door-grid { grid-template-columns: repeat(3, 1fr); }
-  .door-grid .door:last-child:nth-child(odd) { grid-column: auto; }
 }
 
 /* ==========================================================================
@@ -815,8 +1023,3 @@ p.record-note { margin-bottom: 1.25rem; }
 /* A row of small photographs that sit side by side and wrap on narrow screens (Newfoundland Regiment, the three medal photographs) */
 .photo-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 1.5rem 0 0; }
 .photo-row .source-photo { margin: 0; }
-
-/* Header logo: Julie's Armour Street mark beside the site name. Inline flex row, centred; the brand text size and font are unchanged. */
-.header-inner { align-items: center; }
-.brand { display: inline-flex; align-items: center; gap: 0.6rem; }
-.brand-mark { height: 2.25rem; width: auto; flex-shrink: 0; }

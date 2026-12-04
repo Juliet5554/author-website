@@ -16,6 +16,8 @@
   <meta property="og:image:alt" content="The cover of Hameward Bend – A Family’s Journey Home by Julie McCann, beside the title and the address thehousethatwaited.au">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Without JavaScript the phone "Menu" button is hidden and the nav list is simply shown -->
+  <noscript><style>.header-inner { flex-wrap: wrap !important; } .menu-toggle { display: none !important; } .site-nav { display: block !important; position: static !important; border: 0 !important; box-shadow: none !important; } .nav-list { padding-left: 0 !important; padding-right: 0 !important; }</style></noscript>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,23 +26,19 @@
 <body id="top" data-page="home">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header and nav: keep identical on every page. Only list pages that exist. -->
+  <!-- Shared header and nav: keep identical on every page (only aria-current="page" moves to the page you are on).
+       Phones: the list folds behind the Menu button (js/main.js). About the Storyteller is linked from the footer. -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./"><img class="brand-mark" src="assets/images/logo/armour-street-mark.png" alt="" width="150" height="108"> The House That Waited</a>
-      <nav class="site-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span> Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul class="nav-list">
           <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="the-house/">The House</a></li>
+          <li><a href="the-journeys/">The Journeys</a></li>
+          <li><a href="the-research-trail/">The Research Trail</a></li>
           <li><a href="the-book/">The Book</a></li>
-          <li><a href="research-journey/">Research Journey</a></li>
-          <li><a href="the-ways-of-home/">The Ways of Home</a></li>
-          <li><a href="sailing-stories/">Sailing Stories</a></li>
-          <li><a href="music/">Music</a></li>
-          <li><a href="john-glass/">John Glass</a></li>
-          <li><a href="poetry/">Poetry</a></li>
-          <li><a href="newfoundland-regiment/">Newfoundland Regiment</a></li>
-          <li><a href="india-album/">India Album</a></li>
-          <li><a href="about-the-storyteller/">About the Storyteller</a></li>
         </ul>
       </nav>
     </div>
@@ -48,97 +46,98 @@
 
   <main id="main" tabindex="-1">
 
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-inner">
-        <div class="hero-text">
+    <!-- Home follows the approved mock-up, Option B (Julie, 4 Dec 2026): hero, intro and buttons, the book, news, the three doors. -->
+    <section class="home-hero" aria-labelledby="hero-heading">
+      <div class="container home-hero-inner">
+        <!-- EDIT HERE: hero photograph and caption (Julie's caption, exact). The photograph is small (571x457): it is shown at its own size on its mat and never stretched. -->
+        <figure class="home-hero-photo">
+          <div class="photo-mat">
+            <img src="assets/images/armour-street-kilmarnock.jpg" alt="A black-and-white photograph of a long terrace of stone tenement houses on a street corner, with a parked car in front and a corner shop on the right." width="571" height="457">
+          </div>
+          <figcaption><em>Armour Street, Kilmarnock. Courtesy of Ayrshire360, Local &amp; Family History Research Room, Dick Institute.</em></figcaption>
+        </figure>
+
+        <div class="home-hero-text">
           <!-- EDIT HERE: "Welcome hame" sits above the title at Julie's request (22 Nov 2026). -->
           <p class="welcome">Welcome hame</p>
           <h1 id="hero-heading">The House That Waited</h1>
-          <!-- EDIT HERE: subtitle -->
-          <p class="hero-subtitle">The companion archive to <em>Hameward Bend – A Family’s Journey Home</em></p>
           <!-- EDIT HERE: Burns epigraph -->
           <figure class="epigraph">
             <blockquote><p>And weary o’er the moor, his course does hameward bend.</p></blockquote>
             <figcaption>&mdash; Robert Burns, <em>The Cotter’s Saturday Night</em></figcaption>
           </figure>
         </div>
-
-        <!-- EDIT HERE: hero photograph (the wooden box). Photo is 1600x1109; alt text describes what is visible. -->
-        <figure class="hero-photo">
-          <div class="photo-frame photo-frame-img">
-            <img src="assets/images/wooden-box-open-lid-hero.jpg" alt="An old dark wooden box with its lid slid partly open, on a green knitted mat. On the lid lie a brass whistle, a small tan notebook, a gold chain, two old photographs and a handwritten note. A string of black beads hangs over the front of the box." width="1600" height="1109">
-          </div>
-          <figcaption class="photo-credit"><em>Peter Merrilees’s seaman’s box, where Maw kept her important papers, shown with her widow’s jet beads, Papa’s bosun’s whistle, our baby bracelets and photographs of Mum, Dad and me.</em></figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- EDIT HERE: The House (Julie's own words; "it's" corrected to "its", Patrick to mention to Julie) -->
-    <section class="house" aria-labelledby="house-heading">
+    <section class="home-intro" aria-label="Introduction">
       <div class="container">
-        <div class="house-body">
-          <h2 id="house-heading">The House</h2>
-          <p>At 15 Armour Street, in the Ayrshire town of Kilmarnock, generations of one family made their home. Behind its sandstone walls were lives shaped by love, hardship, war and journeys across the world.</p>
-          <p>The house is gone now, but its stories remain.</p>
+        <!-- EDIT HERE: introduction -->
+        <p class="lead">Behind the sandstone walls of 15 Armour Street were generations of ordinary lives, shaped by love, hardship and journeys across the world. The house is gone now, but its stories remain.</p>
+        <!-- EDIT HERE: the two buttons -->
+        <div class="invites">
+          <a class="button" href="#doors">Step inside the house</a>
+          <a class="button button-quiet" href="#book">Discover the book</a>
         </div>
       </div>
     </section>
 
-    <section class="doors" aria-labelledby="doors-heading">
+    <section class="home-book" id="book" aria-labelledby="book-heading">
       <div class="container">
-        <h2 id="doors-heading">Explore</h2>
-        <!-- EDIT HERE: the nine doors (three columns on a wide screen). Each live door is a link with Julie's one-sentence description under it (22 Nov 2026).
-             A door still being prepared has no link at all.
-             To switch one on later: replace its <h3> text with <a href="NEW-PAGE/">Title</a>, change the class to
-             "door door-live", and put its description in the paragraph. -->
+        <div class="home-book-inner">
+          <img class="home-book-cover" src="assets/images/hameward-bend-front-cover-rainy-street.jpg" alt="Front cover of Hameward Bend – A Family’s Journey Home by Julie McCann: a row of sandstone houses on a rain-wet street at sunset, lit windows glowing." width="900" height="1350" loading="lazy" decoding="async">
+          <div class="home-book-text">
+            <!-- EDIT HERE: the book -->
+            <p class="eyebrow">The book</p>
+            <h2 id="book-heading">Hameward Bend – A Family’s Journey Home</h2>
+            <p class="byline">By Julie McCann</p>
+            <p class="book-desc">At the heart of <em>Hameward Bend</em> is a modest sandstone tenement at 15 Armour Street, Kilmarnock, Ayrshire, Scotland.</p>
+            <a class="button" href="the-book/">Visit the Book page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-news" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="news-card">
+          <h2 id="news-heading">News from Hameward Bend</h2>
+          <!-- EDIT HERE: news. Newest item first, each in its own <p> with the date line in <span class="news-date">. -->
+          <p><span class="news-date">2 December 2026 – A home in Newfoundland.</span> I am delighted to share that the Centre for Newfoundland Studies at Memorial University has confirmed that it will be acquiring copies of Hameward Bend – A Family’s Journey Home for its collection. For a book about journeys, belonging and finding our way home, this feels particularly fitting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doors" id="doors" aria-labelledby="doors-heading">
+      <div class="container">
+        <h2 class="doors-title" id="doors-heading">Come in</h2>
+        <!-- EDIT HERE: the three doors. Each heading links to its page; the line under it is the door's description. -->
         <ul class="door-grid">
           <li class="door door-live">
-            <h3><a href="the-book/">The Book</a></h3>
-            <p class="door-status">Meet the families whose stories come together at 15 Armour Street.</p>
+            <h3><a href="the-house/">The House</a></h3>
+            <p>Come up the stairs, explore the rooms and discover the everyday things that made a house a home.</p>
           </li>
           <li class="door door-live">
-            <h3><a href="research-journey/">Research Journey</a></h3>
-            <p class="door-status">Follow the records that helped me piece together my family’s story.</p>
+            <h3><a href="the-journeys/">The Journeys</a></h3>
+            <p>The journeys that took them far from home, and the ties that drew them back.</p>
           </li>
           <li class="door door-live">
-            <h3><a href="music/">Music of the Book</a></h3>
-            <p class="door-status">Listen to the songs that run through the book.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="the-ways-of-home/">The Ways of Home</a></h3>
-            <p class="door-status">Step inside 15 Armour Street and discover the routines and traditions of family life.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="sailing-stories/">Sailing Stories</a></h3>
-            <p class="door-status">Follow Peter Merrilees aboard the sailing ships that took him around the world.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="john-glass/">John Glass</a></h3>
-            <p class="door-status">Discover my family’s connection to the early days of Celtic Football Club.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="poetry/">Poetry Through the Generations</a></h3>
-            <p class="door-status">Read the poems that found their way into our family’s story.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="newfoundland-regiment/">The Newfoundland Regiment</a></h3>
-            <p class="door-status">Follow Frank Dawe’s journey from Newfoundland to the Western Front.</p>
-          </li>
-          <li class="door door-live">
-            <h3><a href="india-album/">Dad’s India Album</a></h3>
-            <p class="door-status">See India through my father’s wartime photographs.</p>
+            <h3><a href="the-research-trail/">The Research Trail</a></h3>
+            <p>Every discovery began with a question.</p>
           </li>
         </ul>
       </div>
     </section>
   </main>
 
-  <!-- Shared footer: keep identical on every page. -->
+  <!-- Shared footer: keep identical on every page (aria-current="page" marks the About link on its own page). -->
   <!-- [ footer wording — Julie to confirm ] -->
   <footer class="site-footer">
     <div class="container">
-      <p>A companion to <em>Hameward Bend – A Family’s Journey Home</em> by Julie McCann</p>
+      <p>A companion to <em>Hameward Bend – A Family’s Journey Home</em> by Julie McCann</p>
       <p>Memories and corrections are welcome: <a href="mailto:15armourstreet@gmail.com" target="_blank" rel="noopener">15armourstreet@gmail.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <!-- About the Storyteller is linked here, not in the main nav (the approved mock-up has five nav items) -->
+      <p><a href="about-the-storyteller/">About the Storyteller</a></p>
     </div>
   </footer>
 </body>
