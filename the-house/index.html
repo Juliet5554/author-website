@@ -58,42 +58,19 @@
     </section>
 
     <!-- Jump links: plain anchors, no hidden content. List only rooms that exist: when a room is added,
-         add it to the first row (and an id on its heading). Dishes and Big Room sections have their own rows. -->
+         add it to the first row (and an id on its heading). Voices of Home has its own row for Music and Poetry.
+         The dishes and Big Room sections are deliberately not listed (Julie, 5 Dec 2026), but their headings
+         keep their ids so old shared links and the forwarding pages still land on them. -->
     <nav class="jump" aria-labelledby="jump-heading">
       <div class="container">
         <p class="jump-title" id="jump-heading">On this page</p>
         <ul>
+          <li><a href="#the-stairs">The Stairs</a></li>
           <li><a href="#the-scullery">The Scullery</a></li>
           <li><a href="#the-big-room">The Big Room</a></li>
+          <li><a href="#the-front-room">The Front Room</a></li>
+          <li><a href="#a-seafarers-chest">A Seafarer’s Chest</a></li>
           <li><a href="#voices-of-home">Voices of Home</a></li>
-        </ul>
-        <ul aria-label="The Scullery">
-          <li><a href="#scotch-broth">Scotch Broth</a></li>
-          <li><a href="#eggless-pancakes">Eggless Pancakes</a></li>
-          <li><a href="#lord-woolton-pie">Lord Woolton Pie</a></li>
-          <li><a href="#the-hay-box">The Hay Box</a></li>
-          <li><a href="#the-scottish-fry-up">The Scottish Fry-Up</a></li>
-          <li><a href="#tattie-scones">Tattie Scones</a></li>
-          <li><a href="#mince-and-potatoes">Mince and Potatoes</a></li>
-          <li><a href="#fort-beano">Fort Beano</a></li>
-          <li><a href="#stovies">Stovies</a></li>
-          <li><a href="#tripe-and-onions">Tripe and Onions</a></li>
-          <li><a href="#steak-pie">Steak Pie</a></li>
-          <li><a href="#shortbread">Shortbread</a></li>
-          <li><a href="#empire-biscuits">Empire Biscuits</a></li>
-          <li><a href="#clootie-dumpling">Clootie Dumpling</a></li>
-          <li><a href="#rhubarb-crumble">Rhubarb Crumble</a></li>
-          <li><a href="#mackerel-in-oats">Mackerel in Oats</a></li>
-          <li><a href="#dads-specialities">Dad's Specialities</a></li>
-        </ul>
-        <ul aria-label="The Big Room">
-          <li><a href="#inherited-skill">An inherited skill</a></li>
-          <li><a href="#wedding-ring-shawl">The wedding ring shawl</a></li>
-          <li><a href="#knitting-nancy">Beginning with a knitting Nancy</a></li>
-          <li><a href="#worn-and-loved">Made to be worn and loved</a></li>
-          <li><a href="#turning-a-heel">Socks and turning a heel</a></li>
-          <li><a href="#hands-and-tools">The hands and the tools</a></li>
-          <li><a href="#thread-carried">A thread still being carried</a></li>
         </ul>
         <ul aria-label="Voices of Home">
           <li><a href="#music-of-the-book">Music of the Book</a></li>
@@ -102,10 +79,34 @@
       </div>
     </nav>
 
-    <!-- EDIT HERE: THE STAIRS goes here, first room at the top of The House, when Julie sends it. It holds a short section on
-         the Varanis, the family next door (Julie is writing it: do not invent it). Copy the room pattern below:
-         <section class="room" aria-labelledby="the-stairs"> with <h2 class="room-heading" id="the-stairs">The Stairs</h2>
-         and the Varanis as an <h3> inside it, then add "The Stairs" first in the jump links' first row. Nothing shows until then. -->
+    <!-- ================= ROOM: THE STAIRS (Julie's text, The-new-layout-pages-Julie-2026-12-05.docx) ================= -->
+    <section class="room" aria-labelledby="the-stairs">
+      <div class="container chapter">
+        <!-- EDIT HERE: room heading. Julie's heading was "The Stairs – (read the chapter in the book)": the bracket is
+             a pointer, so it became the line at the end of this room. -->
+        <h2 class="room-heading" id="the-stairs">The Stairs</h2>
+      </div>
+      <div class="container chapter">
+        <article class="research-text">
+          <!-- EDIT HERE: Julie's own words ("there family business" corrected to "their family business").
+               PENDING Julie: "a course known to many" is left exactly as she wrote it (Patrick is asking what she meant; probably "a name"). -->
+          <p>Our family lived upstairs at 15 Armour Street. To get to our door, you went up the same stairs the neighbours used. Among those neighbours were the Varanis, whose story would become part of our family’s memories of the street and a course known to many through their family business, The Forum Café.</p>
+
+          <!-- EDIT HERE: photograph (shown at its own size, never enlarged) and Julie's caption -->
+          <figure class="source-photo">
+            <img src="../assets/images/stairs/varani-playmates-stairs.jpg" alt="An old sepia photograph of three children in a sitting room with their dolls and a teddy bear. A smiling girl with a large white bow in her hair kneels by a tiled fireplace, holding a doll in a long dress. Behind her a small girl stands on an armchair beside a big doll, and a boy in a cardigan with a bow at his collar kneels on the patterned carpet hugging a teddy bear." width="857" height="745" loading="lazy" decoding="async">
+            <!-- PENDING Julie: Verani vs Varani spelling. -->
+            <p class="photo-credit"><em>My playmates, Anna, Marina and Ricardo Verani. By kind permission of the Varani family collection.</em></p>
+          </figure>
+
+          <p>Read the chapter <a href="../the-book/">in the book</a>.</p>
+        </article>
+
+        <div class="chapter-end">
+          <p class="back-to-top"><a href="#top" aria-label="Back to top of The House">Back to top</a></p>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= ROOM: THE SCULLERY (was From the Scullery on The Ways of Home) ================= -->
     <section class="room" aria-labelledby="the-scullery">
@@ -606,14 +607,56 @@
       </div>
     </section>
 
-    <!-- EDIT HERE: THE FRONT ROOM goes here when Julie has material for it (a <section class="room"> like the others,
-         plus a line in the jump links). Nothing shows until then. -->
+    <!-- ================= ROOM: THE FRONT ROOM (Julie's text, The-new-layout-pages-Julie-2026-12-05.docx) ================= -->
+    <section class="room" aria-labelledby="the-front-room">
+      <div class="container chapter">
+        <!-- EDIT HERE: room heading (Julie's name for the room) -->
+        <h2 class="room-heading" id="the-front-room">The Front Room</h2>
+      </div>
+      <div class="container chapter">
+        <article class="research-text">
+          <!-- EDIT HERE: Julie's own words. No photograph for this room. -->
+          <p>The front room at 15 Armour Street was Falsie’s room. His name was John Meeson, and he lodged with the Muir family, for many, many years. He was a second grandfather to my Mum and she loved him dearly. Falsie worked for the Saxone Shoe Company in Kilmarnock, but the stories my mother remembered were about his days as a gold miner in the Yukon.</p>
+          <p>Falsie’s tales of the Yukon alongside the poems of Robert W. Service, especially <em>The Cremation of Sam McGee</em> became stories and memories she shared with us over the years. I just need to hear the words of this poem and I’m transported to the front room imagining listening to Falsie.</p>
+          <p>Read his chapter, Fool’s gold <a href="../the-book/">in the book</a>.</p>
+          <!-- PENDING Julie: 'Listen to The Cremation of Sam McGee' needs a link (she may send one) or a rewrite.
+               Her document has the line "Listen to The Cremation of Sam McGee," ending in a comma: the link did not survive the paste.
+               Not published. No audio is hosted on this site: link out only, as the Poetry section does. -->
+        </article>
 
-    <!-- EDIT HERE: A SEAFARER'S CHEST goes here when Julie has material for it (a <section class="room"> like the others,
-         plus a line in the jump links). Nothing shows until then. The wooden box photograph that was the old Home hero
-         (assets/images/wooden-box-open-lid-hero.jpg, 1600x1109) is Peter Merrilees's seaman's box and may belong here; its old
-         caption, in Julie's words, was: "Peter Merrilees’s seaman’s box, where Maw kept her important papers, shown with her
-         widow’s jet beads, Papa’s bosun’s whistle, our baby bracelets and photographs of Mum, Dad and me." -->
+        <div class="chapter-end">
+          <p class="back-to-top"><a href="#top" aria-label="Back to top of The House">Back to top</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOM: A SEAFARER'S CHEST (Julie's text, The-new-layout-pages-Julie-2026-12-05.docx) ================= -->
+    <section class="room" aria-labelledby="a-seafarers-chest">
+      <div class="container chapter">
+        <!-- EDIT HERE: room heading (Julie's name for the room) -->
+        <h2 class="room-heading" id="a-seafarers-chest">A Seafarer’s Chest</h2>
+      </div>
+      <div class="container chapter">
+        <article class="research-text">
+          <!-- EDIT HERE: Julie's own words -->
+          <p>This little box belonged to my great-great-grandfather, Peter Merrilees. It was his sailor’s ditty box, and when he left around the turn of the twentieth century, he left it with Maw, Catherine Merrilees. She lent money and used the box to keep her important papers.</p>
+          <p>Among them were the papers for a lair, or grave plot, at Dalbeth Cemetery. They had been given to Maw as security for a loan. In time, both Maw and my father were buried in that lair.</p>
+          <p>When I contacted Dalbeth, I learned that the burial rights had never been legally transferred to Maw. How permission had been given for the two burials remained a mystery.</p>
+          <p>The box is still in our family. I used to think of it as Peter’s box, something that had come down to us from his years at sea. Now I think of Maw when I look at it too, and of the papers she kept for the lair where she and my father are buried.</p>
+
+          <!-- EDIT HERE: photograph and Julie's caption. Her new file (peter-merrilees-ditty-box.jpg, 1379x955) is the same
+               photograph as the old Home hero, so the larger existing file is used and not duplicated. -->
+          <figure class="source-photo">
+            <img src="../assets/images/wooden-box-open-lid-hero.jpg" alt="An old dark wooden box with its lid slid partly open, on a green knitted mat. On the lid lie a brass whistle, a small tan notebook, a gold chain, two old photographs and a handwritten note. A string of black beads hangs over the front of the box." width="1600" height="1109" loading="lazy" decoding="async">
+            <p class="photo-credit"><em>Peter Merrilees’ sailor’s ditty box, later used by Catherine Merrilees. Contents: Maw’s widow’s jets, our silver baby bracelets, Pap’s bosun’s whistle. Photos of me, Mum and Dad.</em></p>
+          </figure>
+        </article>
+
+        <div class="chapter-end">
+          <p class="back-to-top"><a href="#top" aria-label="Back to top of The House">Back to top</a></p>
+        </div>
+      </div>
+    </section>
 
     <!-- ================= ROOM: VOICES OF HOME (Music of the Book, then Poetry Through the Generations) ================= -->
     <section class="room" aria-labelledby="voices-of-home">

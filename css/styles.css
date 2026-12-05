@@ -264,11 +264,12 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
   line-height: 1.45;
 }
 
-/* "Welcome hame": a paragraph above the title, not a heading (Julie's request, 22 Nov 2026); small and italic, as in the mock-up */
+/* "Welcome hame": a paragraph above the title, not a heading (Julie's request, 22 Nov 2026); italic, as in the mock-up.
+   A little larger since Pass 38 (Julie, 5 Dec 2026: "Perhaps just a little"), still clearly smaller than the title. */
 .welcome {
   margin: 0 0 0.15rem;
   color: var(--color-text-muted);
-  font-size: 1.15rem;
+  font-size: 1.45rem;
   font-style: italic;
 }
 .home-hero h1 { margin-bottom: 0.9rem; font-size: clamp(1.9rem, 3.4vw, 3rem); }
