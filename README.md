@@ -64,11 +64,17 @@ Resolved 22 Nov 2026 (Pass 24): India album page count. Julie confirmed twenty p
 Resolved 5 Dec 2026 (Pass 39): all five Pass 38 questions answered by Julie. The Stairs sentence now reads "a name known to many" (her own correction); the caption spells Varani, matching the paragraph; The Front Room has her Sam McGee link; the Newfoundland room is now **Papa’s early life**; the Frank Dawe portrait is a family photo, so no credit line.
 Resolved 6 Dec 2026 (Pass 41): the Seafarer's Chest word-order question from Pass 40. Julie replied "Yes you are right it was an error" and sent a rewritten last paragraph, now on the page; the `PENDING Julie:` comment is gone.
 Resolved 22 Nov 2026 (Pass 26): "Welcome hame" now sits above the title; Sailing Stories card added and the Home grid is nine cards in three columns; About the Storyteller card not added (it stays in the menu, and its closing line is on its page); Lundie confirmed correct (Catherine's married surname, Agnes's maiden name), tree unchanged; AI-generated note removed from the Research Journey; hero photo caption added; Newfoundland caribou caption replaced.
+Changed 29 Dec 2026 (Pass 43): canonical links, sitemap dates. Not one of Julie's changes.
+- **Canonical**: each of the six real pages now has one self `canonical` right after its `<title>` (`https://thehousethatwaited.au/` plus the folder name and a trailing slash; Home is the bare address). This replaces the 7 Dec decision. `og:url` is still not used, and `404.html` has no `canonical`.
+- **Forwarding pages**: all eight checked (absolute `canonical` with no `#` part, instant `meta refresh` to the same page, visible link, no `noindex`). No changes needed.
+- **Sitemap**: the same six addresses, each with `<lastmod>2026-12-29</lastmod>`. `robots.txt` already had the `Sitemap:` line.
+- **Search Console**: the section below now names the current verification file.
+
 Added 8 Dec 2026 (Pass 42): a "page not found" page, `404.html`, at the repo root. Not one of Julie's changes.
 - **What it is**: GitHub Pages shows `/404.html` for any address that does not exist, at any depth (`/poetrey`, `/no/such/page`). It carries the shared header, Menu button and footer, and in its main area the heading "This room isn’t here", one line ("The address may have moved, or it may have been mistyped."), a "Back to the front door" button to Home, and links to The House, The Journeys and The Research Trail. It reuses the existing `.button` and `.moved` styles; no CSS was added. `body` has `data-page="404"` (`js/main.js` does not read `data-page`, so nothing needed changing), and no nav item has `aria-current`.
 - **Root-absolute paths**: every link and asset in `404.html` starts with `/` (`/css/styles.css`, `/the-house/`, `/assets/images/logo/armour-street-mark.png`), never `../` like the other pages. The same file is served at every depth, so a relative path would point somewhere different on `/a/b/c` than on `/x` and the styles and logo would break. If you change the shared header or footer, copy the change into `404.html` with `/` paths.
 - **Search engines**: `<meta name="robots" content="noindex">`, no Open Graph, Twitter or `canonical` tags, and it is not in `sitemap.xml`.
-- **Decision (7 Dec 2026)**: `canonical` and `og:url` are **not** added to the six real pages (Home, The Book, About the Storyteller, The House, The Journeys, The Research Trail). The eight forwarding pages keep the `canonical` they already have. Neither set was touched in this pass. This matches "Adding a page" below.
+- **Decision (7 Dec 2026)**: `canonical` and `og:url` are **not** added to the six real pages (Home, The Book, About the Storyteller, The House, The Journeys, The Research Trail). The eight forwarding pages keep the `canonical` they already have. Neither set was touched in this pass. This matches "Adding a page" below. **Replaced 29 Dec 2026 (Pass 43)**: the six real pages now have a self `canonical`; `og:url` is still not used.
 - Checked on a local server that, like GitHub Pages, answers a missing address with `404.html` (status 404): `/404.html`, `/no/such/page`, `/a/b/c/d.html` and `/x/y/` all show the page with styles, logo and favicons loading, and every link on it resolves. Headless Chrome at 375px (phone emulation) and 1366px: no horizontal scroll; the Menu button opens and closes by click and Enter, Tab moves into the menu links, Escape closes it and returns focus, the same as on The Book; the first Tab lands on the skip link, which moves focus to the main content; with JavaScript off the nav list is shown and the Menu button hidden. Only `404.html` and this README changed.
 
 Changed 6 Dec 2026 (Pass 41): Julie's answer (6 Dec 2026) to the Pass 40 word-order question, her wording exactly (including her capital G in "Grandmother").
@@ -211,7 +217,7 @@ Most new material should be a **room or section on a hub**, not a new page: add 
 
 For a genuinely new page:
 
-1. Copy `the-book/index.html` to a new folder. Keep the `../` paths, the shared header (brand, Menu button, five-item nav) and footer, and the `<noscript>` line in the head. Write a `<title>`, `description` and the Open Graph tags; do not add `canonical` or `og:url` to normal pages. Add the page's address to `sitemap.xml`.
+1. Copy `the-book/index.html` to a new folder. Keep the `../` paths, the shared header (brand, Menu button, five-item nav) and footer, and the `<noscript>` line in the head. Write a `<title>`, `description` and the Open Graph tags; change the `canonical` (right after the `<title>`) to the new page's own full address, with its trailing slash; do not add `og:url`. Add the page's address to `sitemap.xml`.
 2. Replace the content blocks, keeping the `EDIT HERE` comments.
 3. If it belongs in the main nav, add it to the nav in **every** page's header, stubs included, and set `aria-current="page"` on it in its own file; check the phone menu at 360px and 390px. A link to it from Home would be a fourth door (the doors are in `index.html`, section "doors").
 
@@ -300,7 +306,7 @@ Any new page added from now on should **not** get a `noindex` tag, and should be
 
 ## Google Search Console verification file
 
-`google83c88e98f50eb7ef.html` at the repo root is Google Search Console's ownership check (added 3 Dec 2026). Its whole content is one line, `google-site-verification: google83c88e98f50eb7ef.html`. Google fetches it from `https://thehousethatwaited.au/google83c88e98f50eb7ef.html`, so it is meant to be public (it is not a secret) and must stay at the root, unchanged. **Do not delete it, rename it, add it to `.gitignore` or edit it**: Search Console re-checks it from time to time, and removing it can un-verify the site. It is deliberately not in `sitemap.xml` (it is not a page) and carries no `noindex` tag. If the verification is ever redone, Google issues a new file with a different name; add that one the same way.
+`google836f32bd46b5e182.html` at the repo root is Google Search Console's ownership check (replaced on 13 Dec 2026; the first one was added 3 Dec). Its whole content is one line, `google-site-verification: google836f32bd46b5e182.html`. Google fetches it from `https://thehousethatwaited.au/google836f32bd46b5e182.html`, so it is meant to be public (it is not a secret) and must stay at the root, unchanged. **Do not delete it, rename it, add it to `.gitignore` or edit it**: Search Console re-checks it from time to time, and removing it can un-verify the site. It is deliberately not in `sitemap.xml` (it is not a page) and carries no `noindex` tag. If the verification is ever redone, Google issues a new file with a different name; add that one the same way.
 
 ## Favicon
 
@@ -332,7 +338,7 @@ Every page's `<head>` has these nine tags directly after the meta description, a
 - `og:image:alt`
 - `twitter:card` (`summary_large_image`)
 
-No `og:url` or canonical tags were added; Patrick is deciding those separately. If a page's title or description changes, change its `og:title` / `og:description` to match.
+Each of the six real pages has a self `canonical` (Pass 43); `og:url` is not used. If a page's title or description changes, change its `og:title` / `og:description` to match.
 
 To replace the image, make the new one with the same file name (keep it 1200x630), check it for metadata by byte scan as the "Image metadata and C2PA" section describes, and push. Facebook caches previews, so afterwards run the page through the Facebook Sharing Debugger (`https://developers.facebook.com/tools/debug/`) and press "Scrape Again" to make it pick up the new picture.
 
