@@ -4,14 +4,14 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no third-party scri
 
 Every page is **static HTML**: all the words are in the page itself, so it works with JavaScript switched off. `js/main.js` only adds extras (see below).
 
-**Open to search engines** as of Pass 32 (December 1, 2026). The `noindex` tags are gone from all eleven pages, and `robots.txt` allows all crawlers and points to `sitemap.xml`. See "Launching" below for the steps that were carried out. Since Step 1 (Passes 34–37, 4 Dec 2026) the site has six pages plus eight forwarding pages at the old addresses; see "Site map" below.
+**Open to search engines** as of Pass 32 (December 1, 2026). The `noindex` tags are gone from all eleven pages, and `robots.txt` allows all crawlers and points to `sitemap.xml`. See "Launching" below for the steps that were carried out. Since Step 1 (Passes 34–37, 4 Dec 2026) the site had six pages plus eight forwarding pages at the old addresses; since Pass 44 it has seven pages and seven forwarding pages; see "Site map" below.
 
 ## Where things live
 
 | To change… | Edit |
 |---|---|
-| Any words on a page | That page's `.html` file: `index.html` (Home), `the-house/index.html` (The House: The Stairs, The Scullery, The Big Room, The Front Room, A Seafarer’s Chest, Voices of Home), `the-journeys/index.html` (The Journeys: Across the Oceans, Papa’s early life, Through Two Wars, Dad’s India), `the-research-trail/index.html` (The Research Trail: The Research Journey, then John Glass), `the-book/index.html` (The Book), `about-the-storyteller/index.html` (About the Storyteller). See "Site map" below for which old page went where |
-| The eight old addresses (`the-ways-of-home/`, `music/`, `poetry/`, `sailing-stories/`, `newfoundland-regiment/`, `india-album/`, `research-journey/`, `john-glass/`) | Small forwarding pages ("stubs"); see "Moved pages" below. No words to edit there |
+| Any words on a page | That page's `.html` file: `index.html` (Home), `the-house/index.html` (The House: The Stairs, The Scullery, The Big Room, The Front Room, A Seafarer’s Chest, Voices of Home), `the-journeys/index.html` (The Journeys: Across the Oceans, Papa’s early life, Through Two Wars, Dad’s India), `the-research-trail/index.html` (The Research Trail: The Research Journey, then the John Glass heading and portrait), `john-glass/index.html` (John Glass), `the-book/index.html` (The Book), `about-the-storyteller/index.html` (About the Storyteller). See "Site map" below for which old page went where |
+| The seven old addresses (`the-ways-of-home/`, `music/`, `poetry/`, `sailing-stories/`, `newfoundland-regiment/`, `india-album/`, `research-journey/`) | Small forwarding pages ("stubs"); see "Moved pages" below. No words to edit there |
 | Rooms with no material yet | None since Pass 38 (all four placeholder rooms are now live). A future room starts as an `EDIT HERE` comment at the place it will go; see "Site map" |
 | Outstanding items for Julie (the `[ … ]` markers) | HTML comments next to where each belongs; search the files for `[ ` |
 | Colours and fonts | Top of `css/styles.css`, section 1 "Design tokens" |
@@ -21,9 +21,9 @@ Every page is **static HTML**: all the words are in the page itself, so it works
 
 Each block of words in a page has a comment above it, like `<!-- EDIT HERE: welcome line -->`. Change the text directly below that comment and leave the tags (`<p>`, `<h2>` and so on) around it alone. Use `<em>…</em>` for italics.
 
-The header, nav and footer are written out in full in every file (there are no includes). If you change one, make the same change in every page, stubs and `404.html` included (15 files; in `404.html` every path starts with `/` instead of `../`, see Pass 42). The nav has five items (Home, The House, The Journeys, The Research Trail, The Book) and `aria-current="page"` on the current one; on phones it folds behind the Menu button (section 0 of `js/main.js`, with the `<noscript>` line in each head as the no-JavaScript fallback). The footer carries the reader contact address as a `mailto:` link and, since Pass 34, the link to About the Storyteller.
+The header, nav and footer are written out in full in every file (there are no includes). If you change one, make the same change in every page, stubs and `404.html` included (15 files: 7 pages, 7 forwarding pages and `404.html`; in `404.html` every path starts with `/` instead of `../`, see Pass 42). The nav has five items (Home, The House, The Journeys, The Research Trail, The Book) and `aria-current="page"` on the current one; on phones it folds behind the Menu button (section 0 of `js/main.js`, with the `<noscript>` line in each head as the no-JavaScript fallback). The footer carries the reader contact address as a `mailto:` link and, since Pass 34, the link to About the Storyteller.
 
-**Where the old pages went (Step 1):** the paragraphs below were written for the old separate pages. The same markup now lives on the hubs: The Ways of Home is The Scullery and The Big Room on The House; Music of the Book and Poetry Through the Generations are Voices of Home on The House; Sailing Stories is Across the Oceans, the Newfoundland Regiment is Through Two Wars and Dad's India Album is Dad’s India, all on The Journeys; the Research Journey and John Glass are on The Research Trail. Inside a room every heading is one or two levels lower than these paragraphs say (see "Site map").
+**Where the old pages went (Step 1):** the paragraphs below were written for the old separate pages. The same markup now lives on the hubs: The Ways of Home is The Scullery and The Big Room on The House; Music of the Book and Poetry Through the Generations are Voices of Home on The House; Sailing Stories is Across the Oceans, the Newfoundland Regiment is Through Two Wars and Dad's India Album is Dad’s India, all on The Journeys; the Research Journey is on The Research Trail; John Glass has his own page again (Pass 44). Inside a room every heading is one or two levels lower than these paragraphs say (see "Site map").
 
 The Book's text is Julie's own wording from `Hameward_Bend.docx` (Part 6, The Heart of the Book and Beyond the Book updated from her 1 Nov 2026 notes). The one deliberate change is "housethatwaited.au" written as "thehousethatwaited.au" (her real domain).
 
@@ -52,7 +52,7 @@ The linked record images (the five National Records of Scotland scans and the ca
 | Held Scullery labels (five hidden comments) | The House, The Scullery, above each photo | Whether her granddaughters' first names may be public (nameless options are in each comment) |
 | Beyond the Book tense | The Book, "Beyond the Book" (HTML comment) | She asked about present tense; "will" kept until Patrick confirms with her |
 | Burns epigraph | Home only | Not an open item: Julie asked for the quotation to live on Home only ("where it has real significance"). A comment on The Book marks where it was removed |
-| John Glass: items not supplied | The Research Trail, John Glass part | The notes mention an 1884 marriage registration, the "Burglary in the East End" clipping, the Dalbeth gravestone photograph and the Celtic Graves Society booklet. None was sent, so the page has no placeholders for them; the text describes them. Also, her notes list five "Read more" links (1892 profile, Celtic Wiki, Celtic Star, The Shamrock, ScotlandsPeople) but sit in the production notes she said to ignore, so none is published |
+| John Glass: items not supplied | `john-glass/` | The notes mention an 1884 marriage registration, the "Burglary in the East End" clipping, the Dalbeth gravestone photograph and the Celtic Graves Society booklet. None was sent, so the page has no placeholders for them; the text describes them. Also, her notes list five "Read more" links (1892 profile, Celtic Wiki, Celtic Star, The Shamrock, ScotlandsPeople) but sit in the production notes she said to ignore, so none is published |
 | Poetry links | The House, Voices of Home, Poetry, Cotter section | Her text says visitors "can follow the links to the poem and the story of the Kilmarnock edition", but her file has no such links (the file holds no real hyperlinks at all, only four plain-text addresses). Needs the two addresses, or the sentence changed |
 | Newfoundland link | The Journeys, Through Two Wars | Her first description ("A detailed regimental account of the Steenbeek engagement, including the advance, battlefield conditions and maps") had no link beside it, so that line is not on the page. Needs the address if she wants it |
 | `sitemap.xml` | Repo root (added Pass 31) | Not an item for Julie. Done in Pass 32: `robots.txt` now references it (`Sitemap: https://thehousethatwaited.au/sitemap.xml`), at the same time as `Disallow: /` was replaced and the `noindex, nofollow` tags were removed |
@@ -64,6 +64,12 @@ Resolved 22 Nov 2026 (Pass 24): India album page count. Julie confirmed twenty p
 Resolved 5 Dec 2026 (Pass 39): all five Pass 38 questions answered by Julie. The Stairs sentence now reads "a name known to many" (her own correction); the caption spells Varani, matching the paragraph; The Front Room has her Sam McGee link; the Newfoundland room is now **Papa’s early life**; the Frank Dawe portrait is a family photo, so no credit line.
 Resolved 6 Dec 2026 (Pass 41): the Seafarer's Chest word-order question from Pass 40. Julie replied "Yes you are right it was an error" and sent a rewritten last paragraph, now on the page; the `PENDING Julie:` comment is gone.
 Resolved 22 Nov 2026 (Pass 26): "Welcome hame" now sits above the title; Sailing Stories card added and the Home grid is nine cards in three columns; About the Storyteller card not added (it stays in the menu, and its closing line is on its page); Lundie confirmed correct (Catherine's married surname, Agnes's maiden name), tree unchanged; AI-generated note removed from the Research Journey; hero photo caption added; Newfoundland caribou caption replaced.
+Changed 29 Dec 2026 (Pass 44): John Glass is back on his own page, `john-glass/`. The site now has **seven pages and seven forwarding pages**.
+- **New page**: `john-glass/index.html` replaces the forwarding page. The John Glass section moved there word for word (photos and captions unchanged); its title is now the only `h1` and its subheadings are `h2`. One closing sentence was added, linking the book title to The Book. It has its own title, description, Open Graph tags and self `canonical`. It is not in the main nav, so no nav item has `aria-current`.
+- **The Research Trail**: keeps `#john-glass` with the heading, portrait and caption; the heading and portrait link to `john-glass/`. Title, description and jump link unchanged.
+- **CSS**: three small rules (subheading size on the new page, no rule above its `h1`, the linked portrait's focus box).
+- **Sitemap**: seven addresses. No image file was added or deleted.
+
 Changed 29 Dec 2026 (Pass 43): canonical links, sitemap dates. Not one of Julie's changes.
 - **Canonical**: each of the six real pages now has one self `canonical` right after its `<title>` (`https://thehousethatwaited.au/` plus the folder name and a trailing slash; Home is the bare address). This replaces the 7 Dec decision. `og:url` is still not used, and `404.html` has no `canonical`.
 - **Forwarding pages**: all eight checked (absolute `canonical` with no `#` part, instant `meta refresh` to the same page, visible link, no `noindex`). No changes needed.
@@ -193,7 +199,8 @@ All the markers are HTML comments only; nothing shows on the page.
 | Home | `index.html` | Armour Street photo, intro, the book, the latest news, three doors (The House, The Journeys, The Research Trail) |
 | The House | `the-house/index.html` | **The Stairs** (Pass 38), **The Scullery** (From the Scullery, 17 dishes), **The Big Room** (A Thread Through the Generations), **The Front Room** and **A Seafarer’s Chest** (Pass 38), **Voices of Home** (Music of the Book, then Poetry Through the Generations) |
 | The Journeys | `the-journeys/index.html` | **Across the Oceans** (Sailing Stories), **Papa’s early life** (Newfoundland, Passes 38–39), **Through Two Wars** (The Newfoundland Regiment), **Dad’s India** (the India album) |
-| The Research Trail | `the-research-trail/index.html` | **The Research Journey**, then **The Family Man Who Helped Build Celtic** (John Glass) |
+| The Research Trail | `the-research-trail/index.html` | **The Research Journey**, then the John Glass heading and portrait, linking to his page |
+| John Glass | `john-glass/index.html` | **The Family Man Who Helped Build Celtic** (Pass 44); reached from The Research Trail, not in the nav |
 | The Book | `the-book/index.html` | unchanged |
 | About the Storyteller | `about-the-storyteller/index.html` | unchanged; now linked from the **footer** of every page, not the main nav. **Flag:** this follows the handoff; Patrick to confirm with Julie |
 
@@ -209,7 +216,7 @@ Titles and descriptions (for Patrick to check):
 
 ## Moved pages
 
-The eight old addresses are small forwarding pages, so old links and search results still work: `the-ways-of-home/` → The House, The Scullery; `music/` → The House, Voices of Home; `poetry/` → The House, Poetry Through the Generations; `sailing-stories/` → The Journeys, Across the Oceans; `newfoundland-regiment/` → The Journeys, Through Two Wars; `india-album/` → The Journeys, Dad’s India; `research-journey/` → The Research Trail; `john-glass/` → The Research Trail, John Glass. Each has the shared header and footer, a visible "This page has moved to …" link, an instant `meta refresh`, and a `canonical` pointing at the new page (without the `#` part). They are not in the sitemap or nav and have no `noindex` (search engines must be allowed to see the forward). Never link to them from a page; never add content to them. Once search results show only the new addresses (some months), they can stay as they are; they cost nothing.
+Seven of the old addresses are small forwarding pages, so old links and search results still work: `the-ways-of-home/` → The House, The Scullery; `music/` → The House, Voices of Home; `poetry/` → The House, Poetry Through the Generations; `sailing-stories/` → The Journeys, Across the Oceans; `newfoundland-regiment/` → The Journeys, Through Two Wars; `india-album/` → The Journeys, Dad’s India; `research-journey/` → The Research Trail. (`john-glass/`, the eighth, is a full page again since Pass 44.) Each has the shared header and footer, a visible "This page has moved to …" link, an instant `meta refresh`, and a `canonical` pointing at the new page (without the `#` part). They are not in the sitemap or nav and have no `noindex` (search engines must be allowed to see the forward). Never link to them from a page; never add content to them. Once search results show only the new addresses (some months), they can stay as they are; they cost nothing.
 
 ## Adding a page
 
@@ -232,7 +239,7 @@ For a genuinely new page:
 
 ## Images
 
-The paragraphs below name the old pages; since Step 1 the images are in the same folders but shown on the hubs (Ways of Home, Music and Poetry on The House; Sailing Stories, Newfoundland Regiment and India album on The Journeys; Research Journey and John Glass on The Research Trail). No image file moved.
+The paragraphs below name the old pages; since Step 1 the images are in the same folders but shown on the hubs (Ways of Home, Music and Poetry on The House; Sailing Stories, Newfoundland Regiment and India album on The Journeys; Research Journey on The Research Trail; John Glass on its own page, its portrait also on The Research Trail). No image file moved.
 
 Copy only what a page uses into `assets/images/`, with a descriptive lowercase-hyphenated name (e.g. `armour-street-tenement-1950s.jpg`), resized to about 1600px on the long edge. Write real alt text. Julie's originals stay where they are, untouched.
 
@@ -338,7 +345,7 @@ Every page's `<head>` has these nine tags directly after the meta description, a
 - `og:image:alt`
 - `twitter:card` (`summary_large_image`)
 
-Each of the six real pages has a self `canonical` (Pass 43); `og:url` is not used. If a page's title or description changes, change its `og:title` / `og:description` to match.
+Each of the seven real pages has a self `canonical` (Pass 43 and 44); `og:url` is not used. If a page's title or description changes, change its `og:title` / `og:description` to match.
 
 To replace the image, make the new one with the same file name (keep it 1200x630), check it for metadata by byte scan as the "Image metadata and C2PA" section describes, and push. Facebook caches previews, so afterwards run the page through the Facebook Sharing Debugger (`https://developers.facebook.com/tools/debug/`) and press "Scrape Again" to make it pick up the new picture.
 
